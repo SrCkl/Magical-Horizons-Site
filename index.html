@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Servidor Minecraft com modpack - site oficial" />
+  <title>Magical Horizons</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="site-locked">
+  <div class="bg-effects">
+    <span class="glow glow-1"></span>
+    <span class="glow glow-2"></span>
+    <span class="grid"></span>
+  </div>
+
+  <header class="header">
+    <div class="container nav-wrap">
+      <a href="#inicio" class="brand route-link" data-route="inicio">
+        <img src="images/logo.png" alt="Logo do Servidor" class="logo" />
+        <div>
+          <strong id="serverName">Magical Horizons</strong>
+          <span id="serverTagline">Servidor Minecraft com modpack</span>
+        </div>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav" id="navMenu">
+        <a href="#inicio" class="route-link" data-route="inicio">Início</a>
+        <a href="#como-jogar" class="route-link" data-route="como-jogar">Como Jogar</a>
+        <a href="#vip" class="route-link" data-route="vip">VIPs</a>
+        <a href="#comparativo" class="route-link" data-route="comparativo">Benefícios</a>
+        <a href="#resgatar" class="route-link" data-route="resgatar">Resgatar Código</a>
+      </nav>
+
+      <a href="#vip" class="btn btn-primary nav-cta route-link" data-route="vip">Ver VIPs</a>
+    </div>
+  </header>
+
+
+  <div class="access-gate" id="accessGate" aria-hidden="true">
+    <div class="access-gate-backdrop"></div>
+    <div class="access-gate-card">
+      <img src="images/logo.png" alt="Logo Magical Horizons" class="access-gate-logo" />
+      <span class="section-kicker">ACESSO AO SERVIDOR</span>
+      <h1>Digite seu nick para entrar</h1>
+      <p>Antes de acessar o site, informe o seu nick. Ele será usado no resgate dos VIPs e ficará salvo neste navegador.</p>
+      <form id="accessGateForm" class="access-gate-form">
+        <div class="field-group">
+          <label for="accessGateNick">Nick do player</label>
+          <input type="text" id="accessGateNick" maxlength="16" placeholder="Ex.: MagicalPlayer" autocomplete="off" />
+        </div>
+        <button type="submit" class="btn btn-primary access-gate-button">Entrar no portal</button>
+        <p class="nick-status info" id="accessGateMessage">Use apenas letras, números e underline.</p>
+      </form>
+    </div>
+  </div>
+
+  <main>
+    <section class="page-view active" data-view="inicio">
+      <div class="container hero-shell">
+        <section class="hero">
+          <div class="hero-text reveal visible">
+            <span class="badge">MODPACK • PVE/PVP • ECONOMIA • TECH • MAGIA</span>
+            <h1 id="heroTitle">Sua jornada começa em Magical Horizons</h1>
+            <p id="heroDescription">
+              Explore um mundo de magia, tecnologia e progressão com sistema VIP, guias rápidos e suporte para novos players.
+            </p>
+            <div class="hero-actions">
+              <a href="#como-jogar" class="btn btn-primary route-link" data-route="como-jogar">Começar Agora</a>
+              <a href="#vip" class="btn btn-secondary route-link" data-route="vip">Ver VIPs</a>
+            </div>
+            <ul class="hero-stats">
+              <li><strong>Modpack</strong><span>Technic</span></li>
+              <li><strong>Modo</strong><span>Multiplayer</span></li>
+              <li><strong>Suporte</strong><span>Launcher + Manual</span></li>
+            </ul>
+          </div>
+
+          <div class="hero-banner reveal visible delay-1" aria-label="Banner do servidor">
+            <img src="images/banner.png" alt="Banner do Servidor" />
+          </div>
+        </section>
+
+        <section class="quick-panel reveal visible delay-2">
+          <div class="quick-card">
+            <span class="section-kicker">PLAYER</span>
+            <h2>Defina seu nick</h2>
+            <p>Seu nick fica salvo no navegador e é usado no resgate VIP e nos detalhes dos planos.</p>
+            <form id="playerNickForm" class="nick-form">
+              <div class="field-group">
+                <label for="playerNick">Nick do player</label>
+                <input type="text" id="playerNick" maxlength="16" placeholder="Ex.: Steve123" />
+              </div>
+              <div class="nick-actions">
+                <button type="submit" class="btn btn-primary">Salvar Nick</button>
+                <button type="button" class="btn btn-secondary" id="clearNick">Limpar</button>
+              </div>
+              <p class="nick-status" id="nickStatus">Nenhum nick salvo ainda.</p>
+            </form>
+          </div>
+
+          <div class="quick-card quick-links">
+            <span class="section-kicker">ACESSO RÁPIDO</span>
+            <h2>Navegação</h2>
+            <p>Aqui você vai explorar nosso site.</p>
+            <div class="quick-links-grid">
+              <a href="#como-jogar" class="quick-link route-link" data-route="como-jogar">
+                <strong>Como jogar</strong>
+                <span>Tutorial completo</span>
+              </a>
+              <a href="#vip" class="quick-link route-link" data-route="vip">
+                <strong>Ver VIPs</strong>
+                <span>Todos os planos</span>
+              </a>
+              <a href="#comparativo" class="quick-link route-link" data-route="comparativo">
+                <strong>Benefícios</strong>
+                <span>Tabela comparativa</span>
+              </a>
+              <a href="#resgatar" class="quick-link route-link" data-route="resgatar">
+                <strong>Resgatar</strong>
+                <span>Informe nick + código</span>
+              </a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="page-view" data-view="como-jogar">
+      <div class="container">
+        <div class="section-heading reveal visible">
+          <span class="section-kicker">GUIA COMPLETO</span>
+          <h2>Como Jogar</h2>
+          <p>Passo a passo para entrar no servidor, instalar o launcher e preparar seu modpack.</p>
+        </div>
+        <div class="guides-grid" id="guidesContainer"></div>
+      </div>
+    </section>
+
+    <section class="page-view" data-view="vip">
+      <div class="container">
+        <div class="section-heading reveal visible">
+          <span class="section-kicker">LOJA VIP</span>
+          <h2>Escolha seu VIP</h2>
+          <p>Clique no card ou na imagem para ver os detalhes do plano e usar o nick salvo.</p>
+        </div>
+        <div class="vip-grid" id="vipContainer"></div>
+      </div>
+    </section>
+
+    <section class="page-view" data-view="comparativo">
+      <div class="container">
+        <div class="section-heading reveal visible">
+          <span class="section-kicker">VANTAGENS</span>
+          <h2>Benefícios do VIP</h2>
+          <p>Veja os benefícios gerais, as vantagens no servidor e compare todos os planos.</p>
+        </div>
+
+        <div class="benefits-wrap">
+          <div class="benefits-box reveal visible">
+            <h3>Benefícios gerais</h3>
+            <ul id="generalBenefits"></ul>
+          </div>
+
+          <div class="benefits-box reveal visible delay-1">
+            <h3>Vantagens dentro do servidor</h3>
+            <ul id="serverAdvantages"></ul>
+          </div>
+        </div>
+
+        <div class="table-card reveal visible delay-2">
+          <h3>Comparativo dos VIPs</h3>
+          <div class="table-responsive">
+            <table>
+              <thead id="comparisonHead"></thead>
+              <tbody id="comparisonBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-view" data-view="resgatar">
+      <div class="container">
+        <div class="section-heading reveal visible">
+          <span class="section-kicker">RESGATE</span>
+          <h2>Resgatar Código VIP</h2>
+          <p>Informe o nick do jogador e o código. A validação continua em modo demo, pronta para integração real depois.</p>
+        </div>
+
+        <div class="redeem-card reveal visible">
+          <div class="redeem-info">
+            <h3>Digite seus dados</h3>
+            <p>
+              Códigos demo válidos: <strong>GOLD2026</strong>, <strong>SILVER2026</strong>, <strong>DIAMOND2026</strong>, <strong>NETHERITE2026</strong> e <strong>MYTHIC2026</strong>.
+            </p>
+            <p class="integration-note">
+              A integração futura pode ser feita no <code>js/script.js</code>, enviando <strong>nick</strong> + <strong>código</strong> para uma API, banco de dados, painel do servidor ou automação com bot.
+            </p>
+          </div>
+
+          <form class="redeem-form" id="redeemForm">
+            <div class="field-group">
+              <label for="redeemNick">Nick do player</label>
+              <input type="text" id="redeemNick" placeholder="Digite o nick do jogador" maxlength="16" />
+            </div>
+
+            <div class="field-group">
+              <label for="vipCode">Código VIP</label>
+              <div class="redeem-row">
+                <input type="text" id="vipCode" placeholder="Digite seu código" maxlength="30" />
+                <button type="submit" class="btn btn-primary">Resgatar</button>
+              </div>
+            </div>
+            <p id="redeemMessage" class="redeem-message"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <div>
+        <h3 id="footerServerName">Magical Horizons</h3>
+        <p id="footerDescription">Portal oficial do servidor com modpack, VIPs, guias e resgate de códigos.</p>
+      </div>
+      <a href="#inicio" class="btn btn-secondary route-link" data-route="inicio">Voltar para início</a>
+    </div>
+  </footer>
+
+  <div class="modal" id="imageModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-dialog modal-image-dialog">
+      <button class="modal-close" type="button" data-close-modal aria-label="Fechar">×</button>
+      <h3 id="imageModalTitle">Visualizar imagem</h3>
+      <div class="modal-image-wrap">
+        <img id="imageModalPreview" src="" alt="Preview" />
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="vipModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-vip-modal></div>
+    <div class="modal-dialog">
+      <button class="modal-close" type="button" data-close-vip-modal aria-label="Fechar">×</button>
+      <div id="vipModalContent"></div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
